@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Youssef Soufiane | Data Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #0a0a0f;
+            --surface: #12121a;
+            --card: #1a1a2e;
+            --border: #2a2a3e;
+            --text: #e8e8f0;
+            --text-muted: #8888a0;
+            --accent: #6c63ff;
+            --accent2: #00d4aa;
+            --gradient: linear-gradient(135deg, #6c63ff, #00d4aa);
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* ---- Particles canvas ---- */
+        #particles {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ---- Layout ---- */
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+        /* ---- Hero ---- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+        .hero-content { max-width: 720px; }
+        .hero-badge {
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 100px;
+            background: rgba(108, 99, 255, 0.15);
+            border: 1px solid rgba(108, 99, 255, 0.3);
+            font-size: 0.85rem;
+            color: var(--accent);
+            margin-bottom: 24px;
+            letter-spacing: 0.5px;
+        }
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.2rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 16px;
+        }
+        .hero h1 span { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 36px;
+            max-width: 560px;
+            margin-inline: auto;
+        }
+        .hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 14px 32px; border-radius: 12px;
+            font-size: 1rem; font-weight: 600; text-decoration: none;
+            transition: all 0.25s; cursor: pointer; border: none;
+        }
+        .btn-primary {
+            background: var(--gradient);
+            color: #fff;
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(108, 99, 255, 0.35); }
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border: 1.5px solid var(--border);
+        }
+        .btn-outline:hover { border-color: var(--accent); background: rgba(108, 99, 255, 0.08); transform: translateY(-2px); }
+
+        /* ---- Stats ---- */
+        .hero-stats {
+            display: flex; gap: 40px; justify-content: center;
+            margin-top: 48px; padding-top: 32px;
+            border-top: 1px solid var(--border);
+        }
+        .hero-stats div { text-align: center; }
+        .hero-stats .num { font-size: 1.8rem; font-weight: 700; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero-stats .label { font-size: 0.85rem; color: var(--text-muted); }
+
+        /* ---- Section ---- */
+        section { padding: 100px 0; }
+        .section-tag {
+            display: inline-block;
+            padding: 4px 14px; border-radius: 100px;
+            background: rgba(0, 212, 170, 0.1);
+            border: 1px solid rgba(0, 212, 170, 0.25);
+            font-size: 0.78rem; color: var(--accent2);
+            letter-spacing: 1px; text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+        .section-title {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .section-sub {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            max-width: 600px;
+            margin-bottom: 48px;
+        }
+
+        /* ---- Projects Grid ---- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+        }
+        .project-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .project-card::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0;
+            height: 3px;
+            background: var(--gradient);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .project-card:hover::before { opacity: 1; }
+        .project-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(108, 99, 255, 0.12);
+        }
+        .project-icon {
+            width: 44px; height: 44px;
+            border-radius: 12px;
+            background: rgba(108, 99, 255, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+        .project-card h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 8px; }
+        .project-card p { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 18px; line-height: 1.55; }
+        .project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+        .project-tags span {
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.72rem;
+            background: rgba(108, 99, 255, 0.1);
+            color: #a8a0ff;
+            border: 1px solid rgba(108, 99, 255, 0.15);
+        }
+        .project-card .btn-small {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 8px 16px; border-radius: 8px;
+            font-size: 0.85rem; font-weight: 500;
+            color: var(--accent2);
+            text-decoration: none;
+            border: 1px solid rgba(0, 212, 170, 0.25);
+            transition: all 0.2s;
+        }
+        .project-card .btn-small:hover { background: rgba(0, 212, 170, 0.1); }
+
+        /* ---- Skills ---- */
+        .skills-cloud { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+        .skill-pill {
+            padding: 10px 22px; border-radius: 100px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            font-size: 0.92rem;
+            transition: all 0.25s;
+        }
+        .skill-pill:hover { border-color: var(--accent); background: rgba(108, 99, 255, 0.08); transform: translateY(-2px); }
+
+        /* ---- Footer ---- */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        footer a { color: var(--accent); text-decoration: none; }
+
+        /* ---- Responsive ---- */
+        @media (max-width: 640px) {
+            .hero-stats { flex-direction: column; gap: 16px; }
+            .projects-grid { grid-template-columns: 1fr; }
+            .hero-actions { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Particles canvas -->
+    <canvas id="particles"></canvas>
+
+    <!-- ======== HERO ======== -->
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="hero-badge">&#x1f4ca; Data Analyst &amp; BI Developer</div>
+            <h1>Hi, I'm <span>Youssef Soufiane</span></h1>
+            <p>
+                Passionate about turning raw data into actionable insights using Python, SQL, Power BI, Tableau, and Machine Learning.
+            </p>
+            <div class="hero-actions">
+                <a href="Mon%20CV%20-%20Youssef%20Soufiane.pdf" class="btn btn-primary" download>
+                    <i class="fas fa-download"></i> Download CV
+                </a>
+                <a href="#projects" class="btn btn-outline">
+                    <i class="fas fa-arrow-down"></i> View Projects
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div><div class="num">14</div><div class="label">Projects</div></div>
+                <div><div class="num">6+</div><div class="label">Tools &amp; Tech</div></div>
+                <div><div class="num">&#x1f3af;</div><div class="label">R&eacute;sultats</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======== SKILLS ======== -->
+    <section id="skills">
+        <div class="container" style="text-align:center;">
+            <div class="section-tag">Expertise</div>
+            <h2 class="section-title">Tools &amp; Technologies</h2>
+            <p class="section-sub" style="margin-inline:auto;">
+                From ETL to deployment &mdash; the stack I use to deliver data-driven solutions.
+            </p>
+            <div class="skills-cloud">
+                <span class="skill-pill"><i class="fab fa-python"></i> Python</span>
+                <span class="skill-pill"><i class="fas fa-database"></i> SQL</span>
+                <span class="skill-pill"><i class="fas fa-chart-bar"></i> Power BI</span>
+                <span class="skill-pill"><i class="fas fa-chart-pie"></i> Tableau</span>
+                <span class="skill-pill"><i class="fas fa-file-excel"></i> Excel</span>
+                <span class="skill-pill"><i class="fas fa-robot"></i> Machine Learning</span>
+                <span class="skill-pill"><i class="fas fa-cloud"></i> Data Warehouse</span>
+                <span class="skill-pill"><i class="fas fa-code"></i> SAS</span>
+                <span class="skill-pill"><i class="fas fa-scroll"></i> Statistics</span>
+                <span class="skill-pill"><i class="fas fa-chart-line"></i> Power Query</span>
+                <span class="skill-pill"><i class="fas fa-tachometer-alt"></i> DAX</span>
+                <span class="skill-pill"><i class="fas fa-table"></i> ETL</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======== PROJECTS ======== -->
+    <section id="projects">
+        <div class="container">
+            <div class="section-tag">Portfolio</div>
+            <h2 class="section-title">Featured Projects</h2>
+            <p class="section-sub">
+                A collection of 14 data projects spanning analytics, BI, machine learning, and database engineering.
+            </p>
+            <div class="projects-grid">
+
+                <!-- 1. Flight Price ML -->
+                <div class="project-card">
+                    <div class="project-icon"><i class="fas fa-plane"></i></div>
+                    <h3>Flight Price Prediction (ML)</h3>
+                    <div class="project-tags">
+                        <span>Python</span><span>Scikit-learn</span><span>Random Forest</span><span>EDA</span>
+                    </div>
+                    <p>Predicts flight ticket prices with a Random Forest Regressor achieving MAE &sim;12&euro; and R&sup2;=0.985 on 300K+ booking records, including statistical hypothesis testing.</p>
+                    <a href="https://github.com/ussef37/WEEK_14_Flight_Price_ML" class="btn-small" target="_blank"><i class="fab fa-github"></i> View on GitHub</a>
+                </div>
+
+                <!-- 2. Power BI HR Analytics -->
+                <div class="project-card">
+                    <div class="project-icon"><i class="fas fa-users"></i></div>
+                    <h3>HR Analytics Dashboard (Power BI)</h3>
+                    <div class="project-tags">
+                        <span>Power BI</span><span>DAX</span><span>Star Schema</span><span>HR</span>
+                    </div>
+                    <p>Comprehensive Power BI HR analytics with star schema modeling, DAX measures for headcount, retention rate, and turnover analysis across workforce demographics.</p>
+                    <a href="https://github.com/ussef37/WEEK_10_PBI_HR" class="btn-small" target="_blank"><i class="fab fa-github"></i> View on GitHub</a>
+                </div>
+
+                <!-- 3. Marketing Campaign Performance -->
+                <div class="project-card">
+                    <div class="project-icon"><i class="fas fa-bullhorn"></i></div>
+                    <h3>Campaign Performance Analysis</h3>
+                    <div class="project-tags">
+                        <span>Python</span><span>Power BI</span><span>Statistics</span><span>A/B</span>
+                    </div>
+                    <p>Marketing campaign analysis (French context) combining Python EDA and statistical tests (T-test, Chi&sup2;) with a Power BI dashboard tracking ROI and conversion rates.</p>
+                    <a href="https://github.com/ussef37/WEEK_13_analyse_performances_des_campagnes" class="btn-small" target="_blank"><i class="fab fa-github"></i> View on GitHub</a>
+                </div>
+
+                <!-- 4. YouTube Scraping -->
+                <div class="project-card">
+                    <div class="project-icon"><i class="fab fa-youtube"></i></div>
+                    <h3>YouTube Data Scraping &amp; Analytics</h3>
+                    <div class="project-tags">
+                        <span>Python</span><span>Web Scraping</span><span>Power BI</span><span>API</span>
+                    </div>
+                    <p>Scraped YouTube channel data (Ajplus) using Python/Jupyter, with EDA and a Power BI dashboard analyzing views, likes, and engagement metrics.</p>
+                    <a href="https://github.com/ussef37/WEEK_15_Youtube_Scraping" class="btn-small" target="_blank"><i class="fab fa-github"></i> View on GitHub</a>
+                </div>
+
+                <!-- 5. Netflix Data -->
+                <div class="project-card">
+                    <div class="project-icon"><i class="fab fa-netflix"></i></div>
+                    <h3>Netflix Catalogue Analysis</h3>
+                    <div class="project-tags">
+                        <span>Python</span><span>EDA</span><span>Pandas</span><span>Visualization</span>
+                    </div>
+                    <p>Analyzed Netflix's catalogue (2011&ndash;2021) using Python &mdash; content trends, ratings distribution, top-producing countries, and data cleaning.</p>
+                    <a href="https://github.com/ussef37/Week_8_netflix_data" class="btn-small" target="_blank"><i class="fab fa-github"></i> View on GitHub</a>
+                </div>
+
+                <!-- 6. Hospital SQL -->
+                <div class="project-card">
+                    <div class="project-icon"><i class="fas fa-hospital"></i></div>
+                    <h3>Hospital Financial &amp; Clinical SQL</h3>
+                    <div class="project-tags">
+                        <span>T-SQL</span><span>SQL Server</span><span>Star Schema</span><span>Healthcare</span>
+                    </div>
+                    <p>Analyzed billing, insurance payments, and patient demographics using T-SQL on SQL Server with a star schema and 9 business query scenarios.</p>
+                    <a href="https://github.com/ussef37/Week_9_SQL" class="btn-small" target="_blank"><i class="fab fa-github"></i> View on GitHub</a>
+                </div>
+
+                <!-- 7. Sales Customer Analytics (Tableau) -->
+                <div class="project-card">
+                    <div class="project-icon"><i class="fas fa-chart-pie"></i></div>
+                    <h3>Sales &amp; Customer Analytics (Tableau)</h3>
+                    <div class="project-tags">
+                        <span>Tableau</span><span>LOD</span><span>Dashboard</span><span>Retail</span>
+                    </div>
+                    <p>Dual-dashboard Tableau project: retail sales performance (YoY KPIs, sub-category trends) and customer loyalty analysis with segmentation and LOD expressions.</p>
+                    <a href="https://github.com/ussef37/Week-5_SALES-CUSTOMER-ANALYTICS" class="btn-small" target="_blank"><i class="fab fa-github"></i> View on GitHub</a>
+                </div>
+
+                <!-- 8. Plant Sales Power BI -->
+                <div class="project-card">
+                    <div class="project-icon"><i class="fas fa-seedling"></i></div>
+                    <h3>Plant Sales Performance (Power BI)</h3>
+                    <div class="project-tags">
+                        <span>Power BI</span><span>DAX</span><span>Time-Intelligence</span><span>Star Schema</span>
+                    </div>
+                    <p>Power BI dashboard analyzing plant sales using star schema, DAX time-intelligence measures, MoM growth, Top 5 analysis, and delivery delay impact tracking.</p>
+                    <a href="https://github.com/ussef37/WEEK_6_POWER_BI" class="btn-small" target="_blank"><i class="fab fa-github"></i> View on GitHub</a>
+                </div>
+
+                <!-- 9. Excel Executive Dashboard -->
+                <div class="project-card">
+                    <div class="project-icon"><i class="fas fa-file-excel"></i></div>
+                    <h3>Executive Excel Dashboard</h3>
+                    <div class="project-tags">
+                        <span>Excel</span><span>Power Query</span><span>ETL</span><span>Dashboard</span>
+                    </div>
+                    <p>Executive dashboard (2018&ndash;2020) built with Power Query ETL, featuring revenue, logistics, and customer satisfaction KPIs with interactive slicers.</p>
+                    <a href="https://github.com/ussef37/WEEK-7_EXCEL" class="btn-small" target="_blank"><i class="fab fa-github"></i> View on GitHub</a>
+                </div>
+
+                <!-- 10. Data Warehouse -->
+                <div class="project-card">
+                    <div class="project-icon"><i class="fas fa-warehouse"></i></div>
+                    <h3>Data Warehouse &amp; Power BI</h3>
+                    <div class="project-tags">
+                        <span>SQL</span><span>Star Schema</span><span>Power BI</span><span>ETL</span>
+                    </div>
+                    <p>Data warehouse project with SQL scripts for star schema creation, bulk inserts, and a Power BI report for store transaction analysis across multiple CSV sources.</p>
+                    <a href="https://github.com/ussef37/WEEK_16_Data_Warehouse" class="btn-small" target="_blank"><i class="fab fa-github"></i> View on GitHub</a>
+                </div>
+
+                <!-- 11. London Bike Sharing -->
+                <div class="project-card">
+                    <div class="project-icon"><i class="fas fa-bicycle"></i></div>
+                    <h3>London Bike-Sharing Analysis (SAS)</h3>
+                    <div class="project-tags">
+                        <span>Python</span><span>SAS</span><span>Pandas</span><span>Weather</span>
+                    </div>
+                    <p>Analyzed London bike rental trends against weather conditions using Python (pandas), with data export to a database for further analysis.</p>
+                    <a href="https://github.com/ussef37/SAS_Project-1" class="btn-small" target="_blank"><i class="fab fa-github"></i> View on GitHub</a>
+                </div>
+
+                <!-- 12. Tableau Profitability -->
+                <div class="project-card">
+                    <div class="project-icon"><i class="fas fa-chart-simple"></i></div>
+                    <h3>Commercial Performance (Tableau)</h3>
+                    <div class="project-tags">
+                        <span>Tableau</span><span>Dashboard</span><span>Profitability</span>
+                    </div>
+                    <p>Tableau workbook visualizing commercial performance and profitability metrics with interactive dashboards and drill-down capabilities.</p>
+                    <a href="https://github.com/ussef37/Tableau-1st-Project" class="btn-small" target="_blank"><i class="fab fa-github"></i> View on GitHub</a>
+                </div>
+
+                <!-- 13. Health Expenditure Statistics -->
+                <div class="project-card">
+                    <div class="project-icon"><i class="fas fa-heartbeat"></i></div>
+                    <h3>Health Expenditure Statistics</h3>
+                    <div class="project-tags">
+                        <span>Python</span><span>SciPy</span><span>Statistics</span><span>Health</span>
+                    </div>
+                    <p>Statistical analysis of health expenditure data (healthexp.csv) examining the correlation between healthcare spending and life expectancy using scipy.</p>
+                    <a href="https://github.com/ussef37/Statistic_Week12" class="btn-small" target="_blank"><i class="fab fa-github"></i> View on GitHub</a>
+                </div>
+
+                <!-- 14. Statistiques (empty placeholder) -->
+                <div class="project-card" style="opacity: 0.6;">
+                    <div class="project-icon"><i class="fas fa-box-open"></i></div>
+                    <h3>Statistics (Week 12)</h3>
+                    <div class="project-tags">
+                        <span>Repository</span>
+                    </div>
+                    <p>Repository placeholder &mdash; empty repo awaiting content.</p>
+                    <a href="https://github.com/ussef37/week_12_Statistiques" class="btn-small" target="_blank"><i class="fab fa-github"></i> View on GitHub</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ======== CONTACT / FOOTER ======== -->
+    <footer>
+        <div class="container">
+            <p>
+                <i class="fab fa-github"></i>
+                <a href="https://github.com/ussef37" target="_blank">github.com/ussef37</a>
+                &nbsp;&middot;&nbsp; Youssef Soufiane &copy; 2025
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        /* ---- Particles animation ---- */
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+        let W, H;
+
+        function resize() {
+            W = canvas.width = window.innerWidth;
+            H = canvas.height = window.innerHeight;
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        const NUM = 70;
+        const particles = Array.from({ length: NUM }, () => ({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            vx: (Math.random() - 0.5) * 0.5,
+            vy: (Math.random() - 0.5) * 0.5,
+            r: Math.random() * 2 + 1,
+        }));
+
+        function draw() {
+            ctx.clearRect(0, 0, W, H);
+            for (const p of particles) {
+                p.x += p.vx; p.y += p.vy;
+                if (p.x < 0 || p.x > W) p.vx *= -1;
+                if (p.y < 0 || p.y > H) p.vy *= -1;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(108, 99, 255, 0.25)';
+                ctx.fill();
+            }
+            // lines
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 150) {
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.strokeStyle = `rgba(108, 99, 255, ${0.08 * (1 - dist / 150)})`;
+                        ctx.lineWidth = 0.6;
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(draw);
+        }
+        draw();
+    </script>
+</body>
+</html>
